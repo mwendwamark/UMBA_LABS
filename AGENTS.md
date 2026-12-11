@@ -1,3 +1,33 @@
+# Umba Labs: project rules
+
+Premium minimal agency site for Umba Labs (web design and development, Nairobi). Mobile first. Target 95+ Lighthouse in every category.
+
+## Stack
+Next.js App Router, TypeScript strict, CSS Modules plus CSS variables. No Tailwind, no UI kits.
+Animation: `motion` package. Icons: Hugeicons free package only.
+
+## Rules
+- Server Components by default. Add "use client" only for interactivity or animation.
+- All colours, spacing and type sizes come from CSS variables in src/styles/tokens.css. No hard coded hex in components.
+- Animate only transform and opacity. Respect prefers-reduced-motion.
+- Images via next/image, always with width, height and alt.
+- One h1 per page, headings in order, semantic landmarks.
+- No border radius anywhere. No shadows. Flat blocks, 1px borders.
+- Layout: 3 column grid, 60px outer margin on desktop, 20px on mobile.
+- No placeholder claims, fake stats or fake testimonials. Use clearly marked TODO placeholders.
+- Contact placeholder: info@umbalabs.co.ke
+- Run `npm run lint` and `npm run build` before saying a task is done.
+
+## Tokens
+Cream #F3F2EE, Ink #000000, Orange #FF5A44 (update when final), Stone #BABABA, Graphite #333333
+Headings: Barlow Condensed. Body: Google Sans (fallback Figtree). Both via next/font.
+
+## Button (src/components/Button)
+Props: variant ("icon-before" | "icon-after" | "plain"), theme ("white" | "black" | "orange"), fill ("outline" | "filled"), href or onClick, icon.
+Radius 0, border 1px, 12px, uppercase, weight 400, letter spacing 0.06em.
+Height 44px and 20px side padding by default, 48px and 28px from 1024px. Font size never changes.
+Outline orange only on dark backgrounds. Visible focus ring. Renders <a> for links, <button> otherwise.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
