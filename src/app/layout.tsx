@@ -5,8 +5,10 @@ import { siteConfig } from "@/config/site";
 import "@/styles/globals.css";
 import { bodyFont, headingFont } from "./fonts";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Umba Labs — Web design and development in Nairobi",
     template: "%s | Umba Labs",

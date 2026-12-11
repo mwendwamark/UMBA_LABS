@@ -5,7 +5,7 @@ export type NavItem = {
 
 export const siteConfig = {
   name: "Umba Labs",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://umbalabs.co.ke",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   email: "info@umbalabs.co.ke",
   description:
     "Umba Labs is a web design and development studio in Nairobi. We design and build fast, considered websites.",

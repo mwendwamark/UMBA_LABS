@@ -38,8 +38,12 @@
   --text-2xl: 2.25rem; /* 36px */
   --text-3xl: clamp(2.5rem, 5vw + 1rem, 4rem);
   --text-display: clamp(3.5rem, 11vw, 10rem);
+  --text-hero: clamp(3rem, 7.5vw, 8.5rem);
+  --text-section: clamp(2.5rem, 6vw, 5rem);
+  --text-cta: clamp(2.75rem, 6.5vw, 6rem);
 
   --leading-tight: 0.95;
+  --leading-display: 0.9;
   --leading-snug: 1.15;
   --leading-normal: 1.5;
   --leading-relaxed: 1.65;
@@ -89,6 +93,8 @@
   /* Motion ---------------------------------------------------------------- */
   --duration-fast: 120ms;
   --duration-base: 200ms;
+  --duration-slow: 550ms;
+  --stagger-word: 45ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layers ---------------------------------------------------------------- */

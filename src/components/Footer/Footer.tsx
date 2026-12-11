@@ -19,7 +19,11 @@ export function Footer() {
           <ul className={styles.navList}>
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={styles.navLink}>
+                <Link
+                  href={item.href}
+                  className={styles.navLink}
+                  prefetch={false}
+                >
                   {item.label}
                 </Link>
               </li>

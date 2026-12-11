@@ -52,6 +52,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   className={styles.navLink}
+                  prefetch={false}
                   aria-current={isCurrent(item.href) ? "page" : undefined}
                 >
                   {item.label}
@@ -94,6 +95,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     className={styles.panelLink}
+                    prefetch={false}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
                     onClick={closeMenu}
                   >
