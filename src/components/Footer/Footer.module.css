@@ -1,7 +1,8 @@
 .footer {
   margin-top: var(--space-section);
-  border-top: var(--border-width) solid var(--color-border);
-  background-color: var(--color-surface);
+  border-top: var(--border-width) solid var(--color-graphite);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
 }
 
 .top {
@@ -21,7 +22,7 @@
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-cream);
 }
 
 .email {
@@ -65,7 +66,7 @@
 .wordmarkWrap {
   max-width: var(--content-max);
   margin-inline: auto;
-  padding-inline: var(--page-margin);
+  padding: var(--space-4) var(--page-margin);
   overflow: hidden;
 }
 
@@ -75,10 +76,11 @@
   font-family: var(--font-heading);
   font-size: clamp(3.5rem, 22vw, 24rem);
   font-weight: 700;
-  line-height: 0.85;
+  line-height: 1;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   white-space: nowrap;
+  color: var(--color-cream);
 }
 
 .bottom {
@@ -87,10 +89,11 @@
   justify-content: space-between;
   gap: var(--space-2) var(--space-6);
   padding-block: var(--space-4);
+  border-top: var(--border-width) solid var(--color-graphite);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-cream);
 }
 
 @media (min-width: 1024px) {
@@ -105,9 +108,5 @@
   .navList {
     justify-content: flex-end;
     gap: var(--space-6) var(--space-8);
-  }
-
-  .bottom {
-    border-top: var(--border-width) solid var(--color-border-muted);
   }
 }

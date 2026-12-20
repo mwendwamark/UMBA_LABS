@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight01Icon,
-  ArrowUpRight01Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Button } from "@/components/Button";
 import { TextReveal } from "@/components/TextReveal/TextReveal";
@@ -74,23 +71,25 @@ export default function HomePage() {
   return (
     <>
       <section className={styles.hero} aria-labelledby="hero-title">
-        <div className={`container ${styles.heroGrid}`}>
+        <div className={styles.heroGrid}>
           <div className={styles.heroContent}>
-            <TextReveal
-              as="h1"
-              id="hero-title"
-              text="Websites that look premium and load fast."
-              delay={0.05}
-              className={styles.heroTitle}
-            />
-            <p className={styles.heroLead}>
-              Umba Labs designs and builds websites and web apps for businesses
-              in Kenya and beyond.
-            </p>
+            <div className={styles.heroHeadlineRow}>
+              <TextReveal
+                as="h1"
+                id="hero-title"
+                text="Built to be noticed"
+                delay={0.05}
+                className={styles.heroTitle}
+              />
+              <p className={styles.heroLead}>
+                Umba Labs designs and builds websites and web apps for
+                businesses in Kenya and beyond.
+              </p>
+            </div>
             <div className={styles.heroActions}>
               <Button
                 href="/contact"
-                theme="orange"
+                theme="black"
                 fill="filled"
                 variant="icon-after"
                 icon={<HugeiconsIcon icon={ArrowUpRight01Icon} size={16} />}
@@ -102,7 +101,41 @@ export default function HomePage() {
               </Button>
             </div>
           </div>
-          <div className={styles.heroVisual} aria-hidden="true" />
+
+          <div className={styles.heroAside}>
+            <div className={styles.heroStatement}>
+              <p>
+                Your next website should work as hard as your business does.
+              </p>
+            </div>
+
+            <div className={styles.heroLabel}>
+              <h2 id="overview-title" className={styles.overviewLabel}>
+                Company overview
+              </h2>
+            </div>
+
+            <div className={styles.heroOverview} aria-labelledby="overview-title">
+              <dl className={styles.overviewList}>
+                <div className={styles.overviewRow}>
+                  <dt className={styles.overviewTerm}>Based</dt>
+                  <dd className={styles.overviewDescription}>Nairobi, Kenya</dd>
+                </div>
+                <div className={styles.overviewRow}>
+                  <dt className={styles.overviewTerm}>Services</dt>
+                  <dd className={styles.overviewDescription}>
+                    Websites, web apps, e-commerce, care plans
+                  </dd>
+                </div>
+                <div className={styles.overviewRow}>
+                  <dt className={styles.overviewTerm}>Contact</dt>
+                  <dd className={styles.overviewDescription}>
+                    <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -111,7 +144,7 @@ export default function HomePage() {
           <TextReveal
             as="h2"
             id="services-title"
-            text="Services"
+            text="What we do"
             className={styles.sectionTitle}
           />
           <ol className={styles.serviceList}>
@@ -126,7 +159,7 @@ export default function HomePage() {
                     {service.description}
                   </p>
                   <span className={styles.serviceArrow} aria-hidden="true">
-                    <HugeiconsIcon icon={ArrowRight01Icon} size={24} />
+                    <HugeiconsIcon icon={ArrowUpRight01Icon} size={24} />
                   </span>
                 </Link>
               </li>
