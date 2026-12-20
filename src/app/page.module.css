@@ -130,69 +130,12 @@
   line-height: var(--leading-normal);
 }
 
-/* Services ------------------------------------------------------------------ */
-.services {
-  padding-block: var(--space-section);
-  background-color: var(--color-ink);
-  color: var(--color-cream);
-}
-
 .sectionTitle {
   font-size: var(--text-section);
   font-weight: 700;
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-tight);
   text-transform: uppercase;
-}
-
-.serviceList {
-  margin-top: var(--space-7);
-  border-top: var(--border-width) solid var(--color-graphite);
-}
-
-.serviceRow {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-2) var(--space-4);
-  align-items: center;
-  padding-block: var(--space-5);
-  border-bottom: var(--border-width) solid var(--color-graphite);
-}
-
-.serviceNumber {
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-stone);
-}
-
-.serviceName {
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
-  text-transform: uppercase;
-}
-
-.serviceDescription {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  max-width: 56ch;
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-stone);
-}
-
-.serviceArrow {
-  display: inline-flex;
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
-  color: var(--color-stone);
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.serviceRow:hover .serviceArrow,
-.serviceRow:focus-visible .serviceArrow {
-  transform: translateX(4px);
 }
 
 /* Selected work ------------------------------------------------------------- */
@@ -395,26 +338,6 @@
 
   .heroOverview {
     padding: var(--space-7) var(--space-6);
-  }
-
-  .serviceRow {
-    grid-template-columns: 4rem minmax(0, 0.8fr) minmax(0, 1.2fr) auto;
-    gap: var(--space-6);
-    padding-block: var(--space-6);
-  }
-
-  .serviceName {
-    font-size: var(--text-2xl);
-  }
-
-  .serviceDescription {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .serviceArrow {
-    grid-column: auto;
-    grid-row: auto;
   }
 
   .sectionHead {

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Button } from "@/components/Button";
+import { ServicesScroll } from "@/components/ServicesScroll";
 import { TextReveal } from "@/components/TextReveal/TextReveal";
 import { siteConfig } from "@/config/site";
 import styles from "./page.module.css";
@@ -22,25 +22,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
 };
-
-const services = [
-  {
-    name: "Websites",
-    description: "Marketing sites, portfolios and landing pages.",
-  },
-  {
-    name: "Web Apps",
-    description: "Custom applications and internal tools.",
-  },
-  {
-    name: "E-commerce",
-    description: "Online stores and checkout experiences.",
-  },
-  {
-    name: "Care Plans",
-    description: "Updates, maintenance and ongoing support.",
-  },
-];
 
 const projects = [
   { title: "TODO: Project one", category: "TODO: Category" },
@@ -139,34 +120,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.services} aria-labelledby="services-title">
-        <div className="container">
-          <TextReveal
-            as="h2"
-            id="services-title"
-            text="What we do"
-            className={styles.sectionTitle}
-          />
-          <ol className={styles.serviceList}>
-            {services.map((service, index) => (
-              <li key={service.name}>
-                <Link href="/services" className={styles.serviceRow} prefetch={false}>
-                  <span className={styles.serviceNumber}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className={styles.serviceName}>{service.name}</h3>
-                  <p className={styles.serviceDescription}>
-                    {service.description}
-                  </p>
-                  <span className={styles.serviceArrow} aria-hidden="true">
-                    <HugeiconsIcon icon={ArrowUpRight01Icon} size={24} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <ServicesScroll />
 
       <section className={styles.work} aria-labelledby="work-title">
         <div className="container">
