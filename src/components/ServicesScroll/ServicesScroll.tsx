@@ -13,22 +13,28 @@ import { TextReveal } from "@/components/TextReveal/TextReveal";
 import { services } from "@/content/services";
 import styles from "./ServicesScroll.module.css";
 
-const PINNED_QUERY =
-  "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
+const PINNED_QUERY = "(prefers-reduced-motion: no-preference)";
+
+type ScrollDirection = "down" | "up";
 
 export function ServicesScroll() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<ScrollDirection>("down");
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const [isPinned, setIsPinned] = useState(false);
-  const [revealed, setRevealed] = useState<boolean[]>(() =>
-    services.map(() => false),
-  );
   const activeIndexRef = useRef(0);
   const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const panelRefs = useRef<Array<HTMLElement | null>>([]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(PINNED_QUERY);
-    const updatePinned = () => setIsPinned(mediaQuery.matches);
+    const updatePinned = () => {
+      const pinned = mediaQuery.matches;
+      setIsPinned(pinned);
+
+      if (!pinned) {
+        setIsTransitioning(false);
+      }
+    };
 
     updatePinned();
     mediaQuery.addEventListener("change", updatePinned);
@@ -75,7 +81,10 @@ export function ServicesScroll() {
         }
 
         if (bestRatio >= 0 && next !== activeIndexRef.current) {
+          const previous = activeIndexRef.current;
           activeIndexRef.current = next;
+          setDirection(next > previous ? "down" : "up");
+          setIsTransitioning(true);
           setActiveIndex(next);
         }
       },
@@ -86,43 +95,6 @@ export function ServicesScroll() {
 
     return () => observer.disconnect();
   }, [isPinned]);
-
-  useEffect(() => {
-    const panels = panelRefs.current.filter(
-      (panel): panel is HTMLElement => panel !== null,
-    );
-
-    if (panels.length === 0) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) {
-            continue;
-          }
-
-          const index = Number((entry.target as HTMLElement).dataset.index);
-          currentObserver.unobserve(entry.target);
-          setRevealed((current) => {
-            if (current[index]) {
-              return current;
-            }
-
-            const next = [...current];
-            next[index] = true;
-            return next;
-          });
-        }
-      },
-      { threshold: 0.15 },
-    );
-
-    panels.forEach((panel) => observer.observe(panel));
-
-    return () => observer.disconnect();
-  }, []);
 
   const scrollToStep = (index: number) => {
     const step = stepRefs.current[index];
@@ -157,7 +129,15 @@ export function ServicesScroll() {
           ))}
         </div>
 
-        <div className={styles.stage}>
+        <div
+          className={[
+            styles.stage,
+            isTransitioning ? styles.stageTransitioning : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          data-direction={direction}
+        >
           <div className={styles.stageLayout}>
             <div className={styles.titleCol}>
               <TextReveal
@@ -195,11 +175,47 @@ export function ServicesScroll() {
                 aria-hidden="true"
                 style={
                   {
-                    "--progress-scale": (activeIndex + 1) / services.length,
+                    "--progress-scale":
+                      services.length > 1
+                        ? activeIndex / (services.length - 1)
+                        : 0,
                   } as CSSProperties
                 }
               >
                 <span className={styles.progressBar} />
+              </div>
+              <div
+                className={styles.progressSegments}
+                role="group"
+                aria-label="Service progress"
+              >
+                {services.map((service, index) => {
+                  const active = index === activeIndex;
+
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      className={[
+                        styles.progressSegment,
+                        active ? styles.progressSegmentActive : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                      aria-label={service.title}
+                      aria-controls={`service-panel-${service.id}`}
+                      aria-current={active ? "true" : undefined}
+                      onClick={() => scrollToStep(index)}
+                    >
+                      <span
+                        className={styles.progressSegmentTrack}
+                        aria-hidden="true"
+                      >
+                        <span className={styles.progressSegmentFill} />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -211,22 +227,37 @@ export function ServicesScroll() {
                   <article
                     key={service.id}
                     id={`service-panel-${service.id}`}
-                    ref={(node) => {
-                      panelRefs.current[index] = node;
-                    }}
                     className={[
                       styles.panel,
                       active ? styles.panelActive : "",
-                      revealed[index] ? styles.panelRevealed : "",
                     ]
                       .filter(Boolean)
                       .join(" ")}
                     data-index={index}
+                    data-position={
+                      index < activeIndex
+                        ? "before"
+                        : index > activeIndex
+                          ? "after"
+                          : "active"
+                    }
                     aria-labelledby={`service-title-${service.id}`}
                     aria-hidden={isPinned && !active ? true : undefined}
+                    onTransitionEnd={(event) => {
+                      if (
+                        event.target === event.currentTarget &&
+                        event.propertyName === "transform" &&
+                        active
+                      ) {
+                        setIsTransitioning(false);
+                      }
+                    }}
                   >
                     <div className={styles.panelHead}>
-                      <span className={styles.panelNumber}>
+                      <span
+                        className={styles.panelNumber}
+                        style={{ "--i": 0 } as CSSProperties}
+                      >
                         {service.number}
                       </span>
                       <h3
@@ -236,8 +267,16 @@ export function ServicesScroll() {
                         {service.title}
                       </h3>
                     </div>
-                    <p className={styles.panelSummary}>{service.summary}</p>
-                    <ul className={styles.includes}>
+                    <p
+                      className={styles.panelSummary}
+                      style={{ "--i": 1 } as CSSProperties}
+                    >
+                      {service.summary}
+                    </p>
+                    <ul
+                      className={styles.includes}
+                      style={{ "--i": 2 } as CSSProperties}
+                    >
                       {service.includes.map((item) => (
                         <li key={item} className={styles.includeItem}>
                           {item}
@@ -247,12 +286,13 @@ export function ServicesScroll() {
                     <Button
                       href={service.href}
                       theme="white"
-                      fill="outline"
+                      fill="filled"
                       variant="icon-after"
                       icon={
                         <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} />
                       }
                       className={styles.learnMore}
+                      style={{ "--i": 3 } as CSSProperties}
                       tabIndex={isPinned && !active ? -1 : undefined}
                     >
                       Learn more

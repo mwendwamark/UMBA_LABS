@@ -8,7 +8,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   email: "info@umbalabs.co.ke",
   description:
-    "Umba Labs is a web design and development studio in Nairobi. We design and build fast, considered websites.",
+    "Umba Labs designs and builds fast, modern websites, web apps and AI agents for businesses in Kenya and beyond.",
   nav: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },

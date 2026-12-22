@@ -105,7 +105,7 @@ export default function HomePage() {
                 <div className={styles.overviewRow}>
                   <dt className={styles.overviewTerm}>Services</dt>
                   <dd className={styles.overviewDescription}>
-                    Websites, web apps, e-commerce, care plans
+                    Websites, web apps, e-commerce, AI agents, care plans
                   </dd>
                 </div>
                 <div className={styles.overviewRow}>

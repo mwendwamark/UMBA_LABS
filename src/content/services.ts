@@ -63,4 +63,18 @@ export const services: Service[] = [
     ],
     href: "/services",
   },
+  {
+    id: "ai-agents",
+    number: "05",
+    title: "AI agents",
+    summary:
+      "Custom AI assistants that handle repetitive work for your business.",
+    includes: [
+      "Customer support and enquiry assistants",
+      "Workflow and task automation",
+      "Assistants trained on your own documents",
+      "Integration with your existing tools",
+    ],
+    href: "/services",
+  },
 ];

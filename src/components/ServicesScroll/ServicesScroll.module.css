@@ -6,29 +6,51 @@
 }
 
 .track {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .steps {
-  display: none;
+  display: block;
+  grid-area: 1 / 1;
+}
+
+.step {
+  height: 70svh;
+}
+
+.step:first-child {
+  scroll-margin-bottom: 30svh;
+}
+
+.step:last-child {
+  scroll-margin-top: 30svh;
 }
 
 .stage {
-  display: block;
+  --panel-offset: var(--offset-cinematic-panel-mobile);
+  grid-area: 1 / 1;
+  position: sticky;
+  top: var(--header-height);
+  align-self: start;
+  height: calc(100svh - var(--header-height));
+  background-color: var(--color-ink);
 }
 
 .stageLayout {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
   width: 100%;
   max-width: var(--content-max);
+  height: 100%;
+  min-height: 0;
   margin-inline: auto;
-  padding-inline: var(--page-margin);
+  padding: var(--space-sticky-stage-mobile) var(--page-margin);
 }
 
 .titleCol {
   display: flex;
+  flex: none;
   flex-direction: column;
   min-width: 0;
 }
@@ -49,29 +71,139 @@
   display: none;
 }
 
-.panels {
+.progressSegments {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.progressSegment {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
+  align-items: center;
+  width: 100%;
+  height: var(--button-height);
+}
+
+.progressSegmentTrack {
+  display: block;
+  width: 100%;
+  height: var(--border-width);
+  overflow: hidden;
+  background-color: var(--color-stone);
+}
+
+.progressSegmentFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--dur-cinematic) var(--ease-cinematic);
+}
+
+.progressSegmentActive .progressSegmentFill {
+  transform: scaleX(1);
+}
+
+.panels {
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  min-height: 0;
+  margin-top: var(--space-3);
 }
 
 .panel {
+  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-6);
-  padding-block: calc(var(--space-7) - var(--space-1));
-  border-top: var(--border-width) solid var(--color-graphite);
+  width: 100%;
+  height: max-content;
+  min-width: 0;
+  margin-block: auto;
+  padding: var(--space-6);
+  overflow: visible;
+  border: var(--border-width) solid var(--color-stone);
+  background-color: var(--color-graphite);
+  color: var(--color-cream);
   opacity: 0;
-  transform: translateY(16px);
+  visibility: hidden;
+  transform: translateY(0) scale(0.98);
+  pointer-events: none;
   transition:
-    opacity 300ms var(--ease-out),
-    transform 300ms var(--ease-out);
+    opacity var(--dur-cinematic) var(--ease-cinematic),
+    transform var(--dur-cinematic) var(--ease-cinematic),
+    visibility 0s linear var(--dur-cinematic);
 }
 
-.panelRevealed {
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    var(--dot-color) var(--dot-size),
+    transparent calc(var(--dot-size) + 0.5px)
+  );
+  background-size: var(--dot-gap) var(--dot-gap);
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  top: 40%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-graphite)
+  );
+}
+
+.panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.panel[data-position="before"] {
+  transform: translateY(calc(var(--panel-offset) * -1)) scale(0.98);
+}
+
+.panel[data-position="after"] {
+  transform: translateY(var(--panel-offset)) scale(0.98);
+}
+
+.panelActive {
+  z-index: 2;
   opacity: 1;
-  transform: translateY(0);
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition:
+    opacity var(--dur-cinematic) var(--ease-cinematic),
+    transform var(--dur-cinematic) var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+.stageTransitioning .panel,
+.stageTransitioning .progressSegmentFill {
+  will-change: transform, opacity;
 }
 
 .panelHead {
@@ -85,12 +217,12 @@
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wide);
   font-variant-numeric: tabular-nums;
-  color: var(--color-stone);
+  color: var(--color-cream);
 }
 
 .panelTitle {
   font-family: var(--font-body);
-  font-size: var(--text-service-title);
+  font-size: var(--text-service-title-mobile);
   font-weight: 500;
   line-height: var(--leading-service-title);
   letter-spacing: var(--tracking-normal);
@@ -99,6 +231,7 @@
 
 .panelSummary {
   max-width: 52ch;
+  margin-top: var(--space-3);
   font-size: var(--text-lead);
   line-height: var(--leading-normal);
 }
@@ -107,6 +240,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  margin-top: var(--space-4);
 }
 
 .includeItem {
@@ -119,6 +253,10 @@
   border-top: var(--border-width) solid var(--color-stone);
 }
 
+.learnMore {
+  margin-top: var(--space-5);
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -126,30 +264,35 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .panel {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+.panel .panelNumber,
+.panel .panelSummary,
+.panel .includes,
+.panel .learnMore {
+  opacity: 0;
+  transform: translateY(var(--offset-cinematic-inner));
+  transition:
+    opacity var(--dur-cinematic-inner) var(--ease-cinematic),
+    transform var(--dur-cinematic-inner) var(--ease-cinematic);
+  transition-delay: 0ms;
+}
+
+.panelActive .panelNumber,
+.panelActive .panelSummary,
+.panelActive .includes,
+.panelActive .learnMore {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(
+    var(--delay-cinematic-stagger) +
+      var(--i, 0) * var(--step-cinematic-stagger)
+  );
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .track {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .steps {
-    display: block;
-    grid-area: 1 / 1;
-  }
-
   .step {
     height: 80svh;
   }
@@ -163,12 +306,7 @@
   }
 
   .stage {
-    grid-area: 1 / 1;
-    position: sticky;
-    top: var(--header-height);
-    align-self: start;
-    height: calc(100svh - var(--header-height));
-    background-color: var(--color-ink);
+    --panel-offset: var(--offset-cinematic-panel);
   }
 
   .stageLayout {
@@ -177,8 +315,6 @@
     align-content: center;
     align-items: center;
     gap: var(--grid-gap);
-    height: 100%;
-    min-height: 0;
     padding-block: var(--space-sticky-stage);
   }
 
@@ -207,7 +343,10 @@
     text-transform: none;
     color: var(--color-cream);
     opacity: 0.5;
-    transition: opacity var(--duration-base) var(--ease-out);
+    transform: translateX(0);
+    transition:
+      opacity var(--dur-cinematic-title) var(--ease-cinematic),
+      transform var(--dur-cinematic-title) var(--ease-cinematic);
   }
 
   .titleButton:hover {
@@ -217,6 +356,7 @@
   .titleActive,
   .titleActive:hover {
     opacity: 1;
+    transform: translateX(var(--offset-cinematic-title));
   }
 
   .titleNumber {
@@ -242,57 +382,33 @@
     height: 100%;
     background-color: var(--color-orange);
     transform-origin: left center;
-    transform: scaleX(var(--progress-scale, 0.25));
-    transition: transform 300ms var(--ease-out);
+    transform: scaleX(var(--progress-scale, 0));
+    transition: transform var(--dur-cinematic) var(--ease-cinematic);
+  }
+
+  .progressSegments {
+    display: none;
+  }
+
+  .stageTransitioning .titleButton,
+  .stageTransitioning .progressBar {
+    will-change: transform, opacity;
   }
 
   .panels {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: 0;
-    width: 100%;
-    min-height: 0;
-    max-height: calc(
+    flex: none;
+    height: calc(
       100svh - var(--header-height) - var(--space-sticky-stage) -
         var(--space-sticky-stage)
     );
+    margin-top: 0;
   }
 
   .panel {
-    grid-area: 1 / 1;
-    align-self: center;
-    width: 100%;
-    height: auto;
-    min-width: 0;
-    max-height: calc(
-      100svh - var(--header-height) - var(--space-sticky-stage) -
-        var(--space-sticky-stage)
-    );
-    gap: 0;
+    height: max-content;
+    max-height: 100%;
     padding: var(--space-8);
     overflow-y: auto;
-    border: var(--border-width) solid var(--color-stone);
-    background-color: var(--color-graphite);
-    color: var(--color-cream);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(16px);
-    transition:
-      opacity 300ms var(--ease-out),
-      transform 300ms var(--ease-out),
-      visibility 0s linear 300ms;
-  }
-
-  .panelActive {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    transition:
-      opacity 300ms var(--ease-out),
-      transform 300ms var(--ease-out),
-      visibility 0s linear 0s;
   }
 
   .panelHead {
@@ -315,7 +431,6 @@
     padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
   }
@@ -337,6 +452,49 @@
   }
 }
 
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) and (max-height: 700px) {
+  .progressSegments {
+    margin-top: var(--space-1);
+  }
+
+  .panels {
+    margin-top: var(--space-1);
+  }
+
+  .panel {
+    padding: var(--space-5);
+  }
+
+  .panelSummary {
+    margin-top: var(--space-1);
+    font-size: var(--text-base);
+    line-height: var(--leading-compact);
+  }
+
+  .includes {
+    margin-top: var(--space-1);
+  }
+
+  .includeItem {
+    padding-block: var(--space-2);
+    line-height: var(--leading-compact);
+  }
+
+  .learnMore {
+    margin-top: var(--space-1);
+  }
+}
+
+@media (max-width: 359px) and (prefers-reduced-motion: no-preference) and (max-height: 700px) {
+  .panel {
+    padding: var(--space-4);
+  }
+
+  .includeItem {
+    padding-block: var(--space-1);
+  }
+}
+
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) and (max-height: 750px) {
   .panel {
     padding: var(--space-6);
@@ -348,5 +506,81 @@
 
   .includeItem {
     padding-block: var(--space-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    display: block;
+  }
+
+  .steps {
+    display: none;
+  }
+
+  .stage {
+    display: block;
+    position: static;
+    height: auto;
+  }
+
+  .stageLayout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    height: auto;
+    min-height: 0;
+    padding: 0 var(--page-margin);
+  }
+
+  .titles,
+  .progress,
+  .progressSegments {
+    display: none;
+  }
+
+  .panels {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--space-7);
+    height: auto;
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .panel,
+  .panel[data-position="before"],
+  .panel[data-position="after"] {
+    position: relative;
+    inset: auto;
+    grid-area: auto;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-6);
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition: none;
+  }
+
+  .panel .panelNumber,
+  .panel .panelSummary,
+  .panel .includes,
+  .panel .learnMore {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0s;
+  }
+
+  .stageTransitioning .panel,
+  .stageTransitioning .progressSegmentFill,
+  .stageTransitioning .titleButton,
+  .stageTransitioning .progressBar {
+    will-change: auto;
   }
 }
