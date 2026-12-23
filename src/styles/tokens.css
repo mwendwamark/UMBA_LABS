@@ -23,7 +23,7 @@
   --color-accent: var(--color-orange);
   --color-focus: var(--color-orange);
 
-  /* Services card dot texture */
+  /* Shared dot texture */
   --dot-color: color-mix(in srgb, var(--color-cream) 22%, transparent);
   --dot-size: 1.5px;
   --dot-gap: 18px;

@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Button } from "@/components/Button";
 import { ServicesScroll } from "@/components/ServicesScroll";
 import { TextReveal } from "@/components/TextReveal/TextReveal";
+import { WorkGrid } from "@/components/WorkGrid";
 import { siteConfig } from "@/config/site";
 import styles from "./page.module.css";
 
@@ -22,12 +23,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
 };
-
-const projects = [
-  { title: "TODO: Project one", category: "TODO: Category" },
-  { title: "TODO: Project two", category: "TODO: Category" },
-  { title: "TODO: Project three", category: "TODO: Category" },
-];
 
 const steps = [
   {
@@ -122,32 +117,7 @@ export default function HomePage() {
 
       <ServicesScroll />
 
-      <section className={styles.work} aria-labelledby="work-title">
-        <div className="container">
-          <div className={styles.sectionHead}>
-            <TextReveal
-              as="h2"
-              id="work-title"
-              text="Selected work"
-              className={styles.sectionTitle}
-            />
-            <p className={styles.sectionNote}>
-              TODO: replace these placeholders with real case studies.
-            </p>
-          </div>
-          <ul className={styles.workGrid}>
-            {projects.map((project) => (
-              <li key={project.title} className={styles.project}>
-                <div className={styles.projectThumb}>
-                  <span className={styles.thumbLabel}>TODO: Image</span>
-                </div>
-                <h3 className={styles.projectTitle}>{project.title}</h3>
-                <p className={styles.projectCategory}>{project.category}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <WorkGrid />
 
       <section className={styles.process} aria-labelledby="process-title">
         <div className="container">

@@ -184,6 +184,9 @@ export function ServicesScroll() {
               >
                 <span className={styles.progressBar} />
               </div>
+            </div>
+
+            <div className={styles.stageGroup}>
               <div
                 className={styles.progressSegments}
                 role="group"
@@ -217,9 +220,8 @@ export function ServicesScroll() {
                   );
                 })}
               </div>
-            </div>
 
-            <div className={styles.panels}>
+              <div className={styles.panels}>
               {services.map((service, index) => {
                 const active = index === activeIndex;
 
@@ -304,6 +306,7 @@ export function ServicesScroll() {
                   </article>
                 );
               })}
+              </div>
             </div>
           </div>
         </div>

@@ -1,13 +1,31 @@
 .section {
   --space-section: var(--space-section-services);
+  position: relative;
   padding-block: var(--space-section);
   background-color: var(--color-ink);
   color: var(--color-cream);
 }
 
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    var(--dot-color) var(--dot-size),
+    transparent calc(var(--dot-size) + 0.5px)
+  );
+  background-size: var(--dot-gap) var(--dot-gap);
+}
+
 .track {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  background-color: transparent;
 }
 
 .steps {
@@ -32,9 +50,10 @@
   grid-area: 1 / 1;
   position: sticky;
   top: var(--header-height);
+  z-index: 1;
   align-self: start;
   height: calc(100svh - var(--header-height));
-  background-color: var(--color-ink);
+  background-color: transparent;
 }
 
 .stageLayout {
@@ -52,6 +71,10 @@
   display: flex;
   flex: none;
   flex-direction: column;
+  min-width: 0;
+}
+
+.stageGroup {
   min-width: 0;
 }
 
@@ -76,7 +99,7 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: var(--space-2);
-  margin-top: var(--space-3);
+  margin-top: 0;
 }
 
 .progressSegment {
@@ -117,7 +140,7 @@
   gap: 0;
   width: 100%;
   min-height: 0;
-  margin-top: var(--space-3);
+  margin-top: 0;
 }
 
 .panel {
@@ -158,22 +181,6 @@
     transparent calc(var(--dot-size) + 0.5px)
   );
   background-size: var(--dot-gap) var(--dot-gap);
-}
-
-.panel::after {
-  content: "";
-  position: absolute;
-  top: 40%;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: linear-gradient(
-    to bottom,
-    transparent,
-    var(--color-graphite)
-  );
 }
 
 .panel > * {
@@ -452,15 +459,28 @@
   }
 }
 
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) and (max-height: 700px) {
-  .progressSegments {
-    margin-top: var(--space-1);
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .stageGroup {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-7);
+    min-height: 0;
   }
 
   .panels {
-    margin-top: var(--space-1);
+    flex: none;
+    grid-template-rows: auto;
   }
 
+  .panel {
+    position: relative;
+    inset: auto;
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) and (max-height: 700px) {
   .panel {
     padding: var(--space-5);
   }

@@ -138,71 +138,6 @@
   text-transform: uppercase;
 }
 
-/* Selected work ------------------------------------------------------------- */
-.work {
-  padding-block: var(--space-section);
-  background-color: var(--color-cream);
-  color: var(--color-ink);
-}
-
-.sectionHead {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-bottom: var(--space-7);
-}
-
-.sectionNote {
-  max-width: 34ch;
-  font-size: var(--text-xs);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.workGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-}
-
-.project {
-  display: flex;
-  flex-direction: column;
-}
-
-.projectThumb {
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 4 / 3;
-  padding: var(--space-3);
-  border: var(--border-width) solid var(--color-ink);
-  background-color: var(--color-stone);
-}
-
-.thumbLabel {
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--color-graphite);
-}
-
-.projectTitle {
-  margin-top: var(--space-3);
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
-  text-transform: uppercase;
-}
-
-.projectCategory {
-  margin-top: var(--space-1);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
 /* Process ------------------------------------------------------------------- */
 .process {
   padding-block: var(--space-section);
@@ -338,21 +273,6 @@
 
   .heroOverview {
     padding: var(--space-7) var(--space-6);
-  }
-
-  .sectionHead {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-7);
-  }
-
-  .sectionNote {
-    text-align: right;
-  }
-
-  .workGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .processGrid {
