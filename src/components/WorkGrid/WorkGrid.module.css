@@ -38,7 +38,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  /* border: var(--border-width) solid var(--color-ink); */
+  border: var(--border-width) solid transparent;
   background-color: var(--panel-color);
   color: var(--panel-text);
 }
@@ -78,6 +78,7 @@
 }
 
 /* Media -------------------------------------------------------------------- */
+/* Media -------------------------------------------------------------------- */
 
 .featuredMedia,
 .standardMedia {
@@ -88,69 +89,80 @@
 }
 
 .featuredMedia {
-  min-height: clamp(260px, 68vw, 440px);
+  aspect-ratio: 5 / 4;
 }
 
 .standardMedia {
   aspect-ratio: 4 / 3;
 }
 
-.shot {
+.mediaNumber {
   position: absolute;
-  overflow: hidden;
-  border: var(--border-width) solid var(--color-ink);
-  background-color: var(--color-ink);
+  top: var(--space-4);
+  left: var(--space-5);
+  z-index: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: var(--tracking-tight);
+  color: color-mix(in srgb, var(--panel-text) 16%, transparent);
+  pointer-events: none;
+  user-select: none;
 }
 
-.shot img {
+.featuredMedia .mediaNumber {
+  font-size: clamp(72px, 14vw, 160px);
+}
+
+.standardMedia .mediaNumber {
+  font-size: clamp(56px, 10vw, 96px);
+}
+
+.device {
+  position: absolute;
+  margin: 0;
+}
+
+.deviceFloat {
+  display: block;
+}
+
+.device img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.featuredDesktopShot {
-  left: -9%;
-  bottom: -12%;
+.laptop {
   z-index: 1;
-  width: 96%;
 }
 
-.featuredMobileShot {
-  top: 9%;
-  right: 5%;
+.phone {
   z-index: 2;
-  width: 29%;
 }
 
-.standardDesktopShot {
-  left: -8%;
-  bottom: -12%;
-  z-index: 1;
-  width: 88%;
+.featuredMedia .laptop {
+  left: 5%;
+  bottom: -5%;
+  width: 80%;
 }
 
-.standardMobileShot {
-  top: 8%;
+.featuredMedia .phone {
   right: 5%;
-  z-index: 2;
-  width: 30%;
+  bottom: 7%;
+  width: 22%;
 }
 
-.placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: var(--space-4);
-  background-color: var(--color-graphite);
-  color: var(--color-cream);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+.standardMedia .laptop {
+  left: 4%;
+  bottom: -4%;
+  width: 86%;
 }
 
-.panelGraphite .placeholder {
-  background-color: transparent;
+.standardMedia .phone {
+  right: 5%;
+  bottom: 7%;
+  width: 25%;
 }
 
 /* Shared card content ------------------------------------------------------ */
@@ -430,6 +442,34 @@
     opacity: 1;
     transform: none;
   }
+
+  .laptop,
+  .phone {
+    opacity: 0;
+    transition:
+      opacity 900ms var(--ease-cinematic),
+      transform 900ms var(--ease-cinematic);
+  }
+
+  .laptop {
+    transform: translateX(-56px);
+    transition-delay: calc(var(--i, 0) * 120ms + 300ms);
+  }
+
+  .phone {
+    transform: translateY(72px);
+    transition-delay: calc(var(--i, 0) * 120ms + 550ms);
+  }
+
+  .revealed .laptop,
+  .revealed .phone {
+    opacity: 1;
+    transform: none;
+  }
+
+  .revealing .device {
+    will-change: transform, opacity;
+  }
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
@@ -442,17 +482,21 @@
 
 @media (hover: hover) and (pointer: fine) {
   .linked:hover {
-    border-color: var(--color-orange);
+    border-color: var(--color-ink);
   }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .shot {
-    transition: transform 500ms var(--ease-cinematic);
+  .deviceFloat {
+    transition: transform 600ms var(--ease-cinematic);
   }
 
-  .linked:hover .shot {
-    transform: translateY(-8px);
+  .linked:hover .laptop .deviceFloat {
+    transform: translateY(-6px);
+  }
+
+  .linked:hover .phone .deviceFloat {
+    transform: translateY(-16px);
   }
 
   .arrow {
@@ -461,10 +505,6 @@
 
   .linked:hover .arrow {
     transform: translate(4px, -4px);
-  }
-
-  .linked:hover .cardLink > span:last-child {
-    transform: none;
   }
 }
 
@@ -502,7 +542,8 @@
   }
 
   .featuredMedia {
-    min-height: clamp(420px, 48vw, 640px);
+    aspect-ratio: auto;
+    min-height: clamp(420px, 44vw, 600px);
   }
 
   .featuredInfo {

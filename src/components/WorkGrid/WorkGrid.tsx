@@ -17,9 +17,6 @@ import styles from "./WorkGrid.module.css";
 
 const REVEAL_QUERY = "(prefers-reduced-motion: no-preference)";
 
-const DESKTOP_IMAGE = { width: 1600, height: 1000 } as const;
-const MOBILE_IMAGE = { width: 780, height: 1688 } as const;
-
 const panelClass: Record<ProjectPanel, string> = {
   orange: styles.panelOrange,
   graphite: styles.panelGraphite,
@@ -27,26 +24,28 @@ const panelClass: Record<ProjectPanel, string> = {
 };
 
 function hasTodo(project: Project) {
-  return (
-    project.category.includes("TODO") || project.summary.includes("TODO")
-  );
+  return project.category.includes("TODO") || project.summary.includes("TODO");
 }
 
 function getLiveUrl(project: Project) {
-  return project.url && !project.url.startsWith("TODO") ? project.url : undefined;
+  return project.url && !project.url.startsWith("TODO")
+    ? project.url
+    : undefined;
 }
 
 function ProjectMedia({
   project,
   variant,
+  number,
 }: {
   project: Project;
   variant: "featured" | "standard";
+  number: string;
 }) {
   const [failed, setFailed] = useState(false);
   const images = project.images;
 
-  if (!images?.desktop || !images.mobile || failed) {
+  if (!images || failed) {
     return (
       <div className={styles.placeholder}>
         <span>TODO: add screenshots</span>
@@ -58,50 +57,48 @@ function ProjectMedia({
 
   return (
     <>
-      <div
-        className={[
-          styles.shot,
-          isFeatured ? styles.featuredDesktopShot : styles.standardDesktopShot,
-        ].join(" ")}
-      >
-        <Image
-          src={images.desktop}
-          alt={`${project.name} ${project.category} website on desktop`}
-          width={DESKTOP_IMAGE.width}
-          height={DESKTOP_IMAGE.height}
-          sizes={
-            isFeatured
-              ? "(min-width: 1024px) 60vw, 90vw"
-              : "(min-width: 1024px) 32vw, 88vw"
-          }
-          loading="lazy"
-          onError={() => setFailed(true)}
-        />
+      <span className={styles.mediaNumber} aria-hidden="true">
+        {number}
+      </span>
+      <div className={`${styles.device} ${styles.laptop}`}>
+        <div className={styles.deviceFloat}>
+          <Image
+            src={images.desktop.src}
+            alt={`${project.name} ${project.category} website shown on a laptop`}
+            width={images.desktop.width}
+            height={images.desktop.height}
+            sizes={
+              isFeatured
+                ? "(min-width: 1024px) 52vw, 84vw"
+                : "(min-width: 1024px) 30vw, 86vw"
+            }
+            quality={85}
+            loading="lazy"
+            onError={() => setFailed(true)}
+          />
+        </div>
       </div>
-      <div
-        className={[
-          styles.shot,
-          isFeatured ? styles.featuredMobileShot : styles.standardMobileShot,
-        ].join(" ")}
-      >
-        <Image
-          src={images.mobile}
-          alt={`${project.name} ${project.category} website on mobile`}
-          width={MOBILE_IMAGE.width}
-          height={MOBILE_IMAGE.height}
-          sizes={
-            isFeatured
-              ? "(min-width: 1024px) 240px, 34vw"
-              : "(min-width: 1024px) 12vw, 32vw"
-          }
-          loading="lazy"
-          onError={() => setFailed(true)}
-        />
+      <div className={`${styles.device} ${styles.phone}`}>
+        <div className={styles.deviceFloat}>
+          <Image
+            src={images.mobile.src}
+            alt={`${project.name} ${project.category} website shown on a phone`}
+            width={images.mobile.width}
+            height={images.mobile.height}
+            sizes={
+              isFeatured
+                ? "(min-width: 1024px) 220px, 26vw"
+                : "(min-width: 1024px) 100px, 26vw"
+            }
+            quality={85}
+            loading="lazy"
+            onError={() => setFailed(true)}
+          />
+        </div>
       </div>
     </>
   );
 }
-
 function CardLink({
   project,
   theme,
@@ -133,7 +130,7 @@ function CardLink({
         />
       }
     >
-      View  live site
+      View live site
     </Button>
   );
 }
@@ -217,10 +214,7 @@ export function WorkGrid() {
     return () => observer.disconnect();
   }, []);
 
-  const finishReveal = (
-    slug: string,
-    event: TransitionEvent<HTMLElement>,
-  ) => {
+  const finishReveal = (slug: string, event: TransitionEvent<HTMLElement>) => {
     if (
       event.target !== event.currentTarget ||
       event.propertyName !== "transform"
@@ -312,7 +306,11 @@ export function WorkGrid() {
                   onTransitionEnd={onTransitionEnd}
                 >
                   <div className={styles.featuredMedia}>
-                    <ProjectMedia project={project} variant="featured" />
+                    <ProjectMedia
+                      project={project}
+                      variant="featured"
+                      number={number}
+                    />
                   </div>
 
                   <div className={styles.featuredInfo}>
@@ -420,7 +418,11 @@ export function WorkGrid() {
                 onTransitionEnd={onTransitionEnd}
               >
                 <div className={styles.standardMedia}>
-                  <ProjectMedia project={project} variant="standard" />
+                  <ProjectMedia
+                    project={project}
+                    variant="standard"
+                    number={number}
+                  />{" "}
                 </div>
 
                 <div className={styles.standardInfo}>
