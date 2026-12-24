@@ -36,7 +36,7 @@ export default function HomePage() {
               <TextReveal
                 as="h1"
                 id="hero-title"
-                text="Built to be noticed"
+                text="Software Built to be noticed"
                 delay={0.05}
                 className={styles.heroTitle}
               />
