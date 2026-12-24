@@ -1,0 +1,512 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-stone);
+  background-color: var(--color-graphite);
+  color: var(--color-cream);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    var(--dot-color) var(--dot-size),
+    transparent calc(var(--dot-size) + 0.5px)
+  );
+  background-size: var(--dot-gap) var(--dot-gap);
+}
+
+.cardInner {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.heading {
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.25rem);
+  font-weight: 700;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+.heading:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.subheading {
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-cream);
+}
+
+/* Progress ------------------------------------------------------------------ */
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.progressLabel {
+  font-size: var(--text-xs);
+  line-height: 1;
+  letter-spacing: var(--tracking-wide);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  color: var(--color-cream);
+}
+
+.segments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.segment {
+  position: relative;
+  height: var(--border-width);
+  overflow: hidden;
+  background-color: var(--color-stone);
+}
+
+.segmentFill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--duration-slow) var(--ease-cinematic);
+}
+
+.segmentFillActive {
+  transform: scaleX(1);
+}
+
+/* Form ---------------------------------------------------------------------- */
+
+.form {
+  margin-top: var(--space-5);
+}
+
+.stepArea {
+  min-height: calc(var(--space-10) * 6);
+}
+
+.stepPanel {
+  display: flex;
+  flex-direction: column;
+  animation: stepInForward 400ms var(--ease-cinematic) both;
+}
+
+.stepPanelBack {
+  animation-name: stepInBack;
+}
+
+@keyframes stepInForward {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stepInBack {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.question {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: var(--leading-compact);
+  letter-spacing: var(--tracking-normal);
+  color: var(--color-cream);
+}
+
+.fieldset .question,
+.textStep .question {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-4);
+  padding: 0;
+}
+
+.questionText {
+  display: inline-block;
+}
+
+.questionText:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Choice cards -------------------------------------------------------------- */
+
+.choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--space-9);
+  padding: calc(var(--space-4) - 2px) var(--space-4);
+  border: var(--border-width) solid var(--color-stone);
+  background-color: transparent;
+  color: var(--color-cream);
+  font-size: var(--text-base);
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.choice:hover {
+  border-color: var(--color-cream);
+}
+
+.choiceSelected {
+  border-color: var(--color-cream);
+  background-color: color-mix(in srgb, var(--color-cream) 6%, transparent);
+}
+
+.choiceInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+.choiceMarker {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: var(--border-width) solid var(--color-stone);
+  background-color: transparent;
+}
+
+.choiceSelected .choiceMarker {
+  border-color: var(--color-orange);
+  background-color: var(--color-orange);
+}
+
+.choice:has(.choiceInput:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.choiceLabel {
+  min-width: 0;
+}
+
+/* Text fields --------------------------------------------------------------- */
+
+.textStep {
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: var(--text-xs);
+  line-height: 1;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-cream);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 0;
+  border-bottom: var(--border-width) solid var(--color-stone);
+  background-color: transparent;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.input::placeholder {
+  color: var(--color-stone);
+  opacity: 1;
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-cream);
+}
+
+/* Errors -------------------------------------------------------------------- */
+
+.error,
+.formError {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-cream);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.error {
+  margin-top: var(--space-2);
+}
+
+.formError {
+  margin-top: var(--space-4);
+}
+
+.errorMarker {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  background-color: var(--color-orange);
+}
+
+/* Actions and utility ------------------------------------------------------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.actionPrimary {
+  margin-inline-start: auto;
+}
+
+/* Keep the orange CTA solid on hover: orange text on Graphite is only 4.08:1
+   at 12px, below AA. */
+.actions .actionSend:hover {
+  background-color: var(--color-orange);
+  color: var(--color-ink);
+}
+
+/* A quiet cue only: the button stays operable so clicking it reveals errors. */
+.actionSoft {
+  opacity: 0.72;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.honeypot {
+  position: absolute;
+  top: auto;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.successText {
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-cream);
+  overflow-wrap: anywhere;
+}
+
+/* Breakpoints --------------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .cardInner {
+    padding: var(--space-7);
+  }
+
+  .actions {
+    gap: var(--space-3);
+  }
+}
+
+@media (min-width: 1200px) {
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fieldsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fieldFull {
+    grid-column: 1 / -1;
+  }
+
+  .stepArea {
+    min-height: calc(var(--space-10) * 4);
+  }
+}
+
+/* 1024-1199 keeps one-column choices, so tighten outer rhythm to stay in short
+   desktop viewports without shrinking the 32px card padding. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .progress,
+  .form,
+  .actions {
+    margin-top: var(--space-3);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 700px) {
+  .cardInner {
+    padding: var(--space-6);
+  }
+
+  .header {
+    gap: var(--space-1);
+  }
+
+  .heading {
+    font-size: var(--text-xl);
+  }
+
+  .subheading {
+    font-size: var(--text-sm);
+  }
+
+  .progress {
+    gap: var(--space-1);
+    margin-top: var(--space-3);
+  }
+
+  .form {
+    margin-top: var(--space-3);
+  }
+
+  .question {
+    font-size: var(--text-base);
+  }
+
+  .fieldset .question,
+  .textStep .question {
+    margin-bottom: var(--space-3);
+  }
+
+  .choices {
+    gap: var(--space-1);
+  }
+
+  .fieldsGrid {
+    gap: var(--space-3);
+  }
+
+  .field {
+    gap: var(--space-1);
+  }
+
+  .input {
+    padding-block: 6px;
+  }
+
+  .textarea {
+    min-height: 72px;
+  }
+
+  .note {
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+  }
+
+  .error {
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+  }
+
+  .formError {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+  }
+
+  .actions {
+    margin-top: var(--space-3);
+  }
+
+  .stepArea {
+    min-height: calc(var(--space-10) * 4);
+  }
+}
+
+@media (max-width: 338px) {
+  /* At 320px the two step-4 actions wrap; reserve the tall row on every step
+     so moving between steps does not change the card height. */
+  .actions {
+    min-height: calc(var(--button-height) * 2 + var(--space-2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepPanel {
+    animation: none;
+  }
+
+  .segmentFill {
+    transition: none;
+  }
+}

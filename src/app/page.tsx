@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Button } from "@/components/Button";
+import { FaqSection } from "@/components/FaqSection/FaqSection";
+import { ProcessStack } from "@/components/ProcessStack";
 import { ServicesScroll } from "@/components/ServicesScroll";
 import { TextReveal } from "@/components/TextReveal/TextReveal";
 import { WorkGrid } from "@/components/WorkGrid";
@@ -24,25 +26,6 @@ export const metadata: Metadata = {
   },
 };
 
-const steps = [
-  {
-    title: "Discover",
-    description: "Understand the business, audience and goals.",
-  },
-  {
-    title: "Define",
-    description: "Agree the scope, structure and content.",
-  },
-  {
-    title: "Design",
-    description: "Design and build the site in the open.",
-  },
-  {
-    title: "Deliver",
-    description: "Launch, measure and keep improving.",
-  },
-];
-
 export default function HomePage() {
   return (
     <>
@@ -64,7 +47,7 @@ export default function HomePage() {
             </div>
             <div className={styles.heroActions}>
               <Button
-                href="/contact"
+                href="#enquiry"
                 theme="black"
                 fill="filled"
                 variant="icon-after"
@@ -119,27 +102,7 @@ export default function HomePage() {
 
       <WorkGrid />
 
-      <section className={styles.process} aria-labelledby="process-title">
-        <div className="container">
-          <TextReveal
-            as="h2"
-            id="process-title"
-            text="Process"
-            className={styles.sectionTitle}
-          />
-          <ol className={styles.processGrid}>
-            {steps.map((step, index) => (
-              <li key={step.title} className={styles.step}>
-                <span className={styles.stepNumber}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className={styles.stepTitle}>{step.title}</h3>
-                <p className={styles.stepDescription}>{step.description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <ProcessStack />
 
       <section className={styles.cta} aria-labelledby="cta-title">
         <div className={`container ${styles.ctaInner}`}>
@@ -150,7 +113,7 @@ export default function HomePage() {
             className={styles.ctaTitle}
           />
           <Button
-            href="/contact"
+            href="#enquiry"
             theme="black"
             fill="filled"
             variant="icon-after"
@@ -161,6 +124,8 @@ export default function HomePage() {
           </Button>
         </div>
       </section>
+
+      <FaqSection />
     </>
   );
 }
